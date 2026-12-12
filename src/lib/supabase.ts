@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { Order, OrderStatus } from '../data/pickles';
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || 'https://xbyeplhwaasqrmalshbl.supabase.co').trim() || '';
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_ejqQz0kdUKNZkNMcaI3Oog_sgf4HyXB').trim() || '';
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim(); const supabaseUrl = rawUrl.startsWith('http') ? rawUrl : 'https://xbyeplhwaasqrmalshbl.supabase.co';
+const rawKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim(); const supabaseAnonKey = (rawKey.startsWith('sb_') || rawKey.startsWith('eyJ')) ? rawKey : 'sb_publishable_ejqQz0kdUKNZkNMcaI3Oog_sgf4HyXB';
 
 export const supabase =
   supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
